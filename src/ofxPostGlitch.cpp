@@ -32,7 +32,7 @@ bool ofxPostGlitch::getFx(ofxPostGlitchType type_){
 
 void ofxPostGlitch::generateFx(){
 	if (targetBuffer == NULL){
-		ofLog(OF_LOG_WARNING, "ofxFboFX --- Fbo is not allocated.");
+		ofLogWarning("ofxPostGlitch") << "FBO is not allocated";
 		return;
 	}
 
@@ -68,7 +68,7 @@ void ofxPostGlitch::generateFx(){
 
 			ShadingBuffer.begin();
 			glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-			ofRect(0, 0, buffer_size.x, buffer_size.y);
+			ofDrawRectangle(0, 0, buffer_size.x, buffer_size.y);
 			ShadingBuffer.end();
 			shader[i].end();
 

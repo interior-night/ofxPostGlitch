@@ -37,6 +37,12 @@ public:
 
 	ofxPostGlitch(){
 		targetBuffer = NULL;
+		for (int i = 0; i < GLITCH_NUM; ++i) {
+			bShading[i] = false;
+		}
+		for (int i = 0; i < 4; ++i) {
+			ShadeVal[i] = 0.0f;
+		}
 		shader[0].load("Shaders/convergence");
 		shader[1].load("Shaders/glow");
 		shader[2].load("Shaders/shaker");

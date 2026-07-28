@@ -1,7 +1,11 @@
-//頂点シェーダ
-varying vec3 pos;
+#version 150
+
+uniform mat4 modelViewProjectionMatrix;
+in vec4 position;
+out vec3 pos;
+
 void main(void)
 {
-    pos = gl_Vertex.xyz;
-    gl_Position = ftransform();
+    pos = position.xyz;
+    gl_Position = modelViewProjectionMatrix * position;
 }

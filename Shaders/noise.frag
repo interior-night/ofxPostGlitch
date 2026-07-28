@@ -1,8 +1,11 @@
+#version 150
+
 uniform sampler2DRect image;
 uniform float rand;
 uniform int range;
 
-varying vec3 pos;
+in vec3 pos;
+out vec4 fragColor;
 
 //
 // Description : Array and textureless GLSL 2D simplex noise function.
@@ -78,9 +81,9 @@ float snoise(vec2 v)
 void main (void)
 {
     vec2 texCoord = vec2(pos.x , pos.y);
-    vec4 col = texture2DRect(image,texCoord);
+    vec4 col = texture(image,texCoord);
     
     col.rgb = col.rgb + snoise(vec2(pos.x*pos.y+rand*231.5 , pos.x+pos.y-rand*324.1))*0.5;
     
-    gl_FragColor.rgba = col.rgba;
+    fragColor.rgba = col.rgba;
 }

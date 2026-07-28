@@ -1,5 +1,8 @@
+#version 150
+
 uniform sampler2DRect image;
-varying vec3 pos;
+in vec3 pos;
+out vec4 fragColor;
 
 void main (void)
 {
@@ -9,7 +12,7 @@ void main (void)
 
 	for (int i = 0;i < step;i++){
 		for (int j = 0;j < step;j++){
-			cols[i*step+j] = texture2DRect(image,vec2((pos.x+float(j)-1.0), (pos.y+float(i)-1.0)));
+			cols[i*step+j] = texture(image,vec2((pos.x+float(j)-1.0), (pos.y+float(i)-1.0)));
 			cols[i*step+j].r = (cols[i*step+j].r + cols[i*step+j].g + cols[i*step+j].b) / 3.0;
 		}
 	}
@@ -19,6 +22,6 @@ void main (void)
 		mx = max(cols[i].r,mx);
 	}
 	float dst = abs(1.0 - (mx-mn));
-	gl_FragColor.a = 1.0;
-    gl_FragColor.rgb = vec3(dst,dst,dst)+cols[12].rgb;
+	fragColor.a = 1.0;
+    fragColor.rgb = vec3(dst,dst,dst)+cols[12].rgb;
 }
